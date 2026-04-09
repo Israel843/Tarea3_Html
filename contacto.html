@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="stylesheet" href="Estilo/Estyle.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Sobre mi</a>
+        <a href="Tecnologias.html">Tecnologías</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<h1>Contacto</h1>
+<p class="subtitulo">Trabaja conmigo o contáctame</p>
+<figure>
+    <img src="img/imagen3.jpg" alt="Proyecto web desarrollado por Israel Quispe" width="500px" height="300px">
+    <figcaption>Trabaja conmigo o contáctame</figcaption>
+</figure>
+
+<h2>Envíame un mensaje</h2>
+<form id="formulario">
+<input type="text" id="nombre" placeholder="Tu nombre" required>
+<textarea id="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+<button type="submit">Enviar</button>
+</form>
+
+<!-- Resultado -->
+<div id="resultado"></div>
+<!--PARTE DE JAVASCRIPT-->
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e) {
+    e.preventDefault(); // evita recargar la página
+
+    let nombre = document.getElementById("nombre").value;
+    let mensaje = document.getElementById("mensaje").value;
+
+    document.getElementById("resultado").innerHTML = `
+        <div class="comentario">
+            <h3>${nombre}</h3>
+            <p>${mensaje}</p>
+        </div>
+    `;
+
+    this.reset(); // limpia el formulario
+});
+</script>
+    
+<div class="contact-card">
+    <p><strong>Email:</strong> ejemplo@email.com</p>
+    <p><strong>Teléfono:</strong> 123-456-789</p>
+    <p><strong>GitHub:</strong> 
+        <a href="https://github.com/Israel843" target="_blank">@Israel843</a>
+    </p>
+</div>
+
+</body>
+</html>
